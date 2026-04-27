@@ -107,7 +107,8 @@ alias mkdir="mkdir -p"
 alias df="df -h"
 
 # obsidian (temporary until core feature)
-alias obsidian="open -a obsidian"
+# Comment out for obsidian cli
+# alias obsidian="open -a obsidian"
 
 # thefuck Setup
 eval $(thefuck --alias)
