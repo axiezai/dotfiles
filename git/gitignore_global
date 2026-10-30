@@ -51,3 +51,5 @@ docs/_build/
 # Metals and sbt Scala projects
 *.bloop
 metals.sbt
+
+**/.claude/settings.local.json
