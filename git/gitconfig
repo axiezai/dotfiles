@@ -12,3 +12,8 @@
 	path = ~/ttd-dev/git-utils/gitconfig
 [includeIf "gitdir:~/ttd-dev/"]
     path = .gitconfig-work
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

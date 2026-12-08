@@ -1,12 +1,29 @@
 [user]
-        email = xi-he.xie@thetradedesk.com
+        email = xihe.xie@smadex.com
         name = Xi-He Xie
 [core]
         editor = vim
         excludesfile = ~/.gitignore_global
 [alias]
         graph = log --all --graph --decorate --oneline --pretty
-[init]
-        defaultBranch = main
-[include]
-        path = ~/ttd-dev/git-utils/gitconfig
+
+[filter "lfs"]
+        clean = git-lfs clean -- %f
+        smudge = git-lfs smudge -- %f
+        process = git-lfs filter-process
+        required = true
+
+[color]
+        ui = true
+
+[core]
+        safecrlf = warn
+        autocrlf = input
+        editor = vim
+        pager = less -r
+
+[http]
+        sslVerify = false
+
+[push]
+  autoSetupRemote = true

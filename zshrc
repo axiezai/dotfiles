@@ -99,7 +99,6 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 # Save typing:
 alias v="vim"
-alias zl="echo "https://thetradedesk.zoom.us/my/xihexie" | pbcopy"
 
 # Overwrite for better defautls:
 alias mv="mv -i"
@@ -131,10 +130,10 @@ DEFAULT_USER=$USER
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
 # visual studio code command
-code () { VSCODE_CWD="$PWD" open -n -b "com.microsoft.VSCode" --args $* ;}
+# code () { VSCODE_CWD="$PWD" open -n -b "com.microsoft.VSCode" --args $* ;}
 
 # homebrew ruby installation:
-eval "$(rbenv init - zsh)"
+# eval "$(rbenv init - zsh)"
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -155,12 +154,6 @@ unset __conda_setup
 #export AWS_PROFILE=saml
 #export AWS_PROFILE=production-account
 
-# Coursier JVM
-export PATH="$PATH:/Users/xi-he.xie/Library/Application Support/Coursier/bin"
-
-# dotnet tools
-export PATH="$PATH:/Users/xi-he.xie/.dotnet/tools"
-
 # Load env vars if exists
 if [ -f ~/dotfiles/.my_env_vars ]; then
     source ~/dotfiles/.my_env_vars
@@ -179,50 +172,5 @@ export NVM_DIR="$HOME/.nvm"
 # If you do not already have these lines, you must COPY the lines 
 # above, place it OUTSIDE of the BEGIN/END_AWS_SSO_CLI markers
 # and of course uncomment it
-
-__aws_sso_profile_complete() {
-     local _args=${AWS_SSO_HELPER_ARGS:- -L error}
-    _multi_parts : "($(/opt/homebrew/bin/aws-sso ${=_args} list --csv Profile))"
-}
-
-aws-sso-profile() {
-    local _args=${AWS_SSO_HELPER_ARGS:- -L error}
-    if [ -n "$AWS_PROFILE" ]; then
-        echo "Unable to assume a role while AWS_PROFILE is set"
-        return 1
-    fi
-
-    if [ -z "$1" ]; then
-        echo "Usage: aws-sso-profile <profile>"
-        return 1
-    fi
-
-    eval $(/opt/homebrew/bin/aws-sso ${=_args} eval -p "$1")
-    if [ "$AWS_SSO_PROFILE" != "$1" ]; then
-        return 1
-    fi
-}
-
-aws-sso-clear() {
-    local _args=${AWS_SSO_HELPER_ARGS:- -L error}
-    if [ -z "$AWS_SSO_PROFILE" ]; then
-        echo "AWS_SSO_PROFILE is not set"
-        return 1
-    fi
-    eval $(/opt/homebrew/bin/aws-sso ${=_args} eval -c)
-}
-
-compdef __aws_sso_profile_complete aws-sso-profile
-complete -C /opt/homebrew/bin/aws-sso aws-sso
-
-# END_AWS_SSO_CLI
-
-# pnpm
-export PNPM_HOME="/Users/xi-he.xie/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
 
 export PATH="$HOME/.local/bin:$PATH"
