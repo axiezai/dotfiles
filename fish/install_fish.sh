@@ -23,6 +23,4 @@ link() { # link <repo path> <target path>
 }
 
 link $dir/config.fish ~/.config/fish/config.fish
-link $dir/conf.d      ~/.config/fish/conf.d
 link $dir/functions   ~/.config/fish/functions
-link $dir/omf         ~/.config/omf
